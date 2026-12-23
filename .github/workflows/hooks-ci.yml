@@ -21,7 +21,7 @@ env:
 jobs:
   rust-cli-tests:
     name: Rust CLI Tests
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
 
@@ -64,7 +64,7 @@ jobs:
 
   npm-cli-tests:
     name: npm CLI Tests
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
 
@@ -109,7 +109,7 @@ jobs:
 
   postgres-schema-validation:
     name: PostgreSQL Schema Validation
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     services:
       postgres:
         image: postgres:15
@@ -177,7 +177,7 @@ jobs:
 
   feature-parity-check:
     name: Feature Parity Check
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     needs: [rust-cli-tests, npm-cli-tests]
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262

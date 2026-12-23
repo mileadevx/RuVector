@@ -179,7 +179,7 @@ jobs:
   # ============================================================================
   quantization-tests:
     name: Quantization Accuracy
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -217,7 +217,7 @@ jobs:
   # ============================================================================
   thread-safety-tests:
     name: Thread Safety
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -275,7 +275,7 @@ jobs:
   # ============================================================================
   stress-tests:
     name: Stress Tests
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     if: github.event_name == 'workflow_dispatch' && github.event.inputs.run_stress_tests == 'true'
     steps:
       - name: Checkout
@@ -300,7 +300,7 @@ jobs:
   # ============================================================================
   code-quality:
     name: Code Quality
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -334,7 +334,7 @@ jobs:
   # ============================================================================
   coverage:
     name: Test Coverage
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -380,7 +380,7 @@ jobs:
   # ============================================================================
   test-summary:
     name: Test Summary
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     needs: [unit-tests, e2e-tests, quantization-tests, thread-safety-tests, code-quality]
     if: always()
     steps:

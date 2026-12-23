@@ -15,7 +15,7 @@ env:
 
 jobs:
   check:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     strategy:
       matrix:
         feature-set:
@@ -35,7 +35,7 @@ jobs:
         run: cargo check -p ruvector-verified ${{ matrix.feature-set }}
 
   test:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     needs: check
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -47,7 +47,7 @@ jobs:
         run: cargo test -p ruvector-verified
 
   bench:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     needs: check
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -57,7 +57,7 @@ jobs:
         run: cargo bench -p ruvector-verified --all-features -- --test
 
   clippy:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - uses: dtolnay/rust-toolchain@4cda84d5c5c54efe2404f9d843567869ab1699d4
