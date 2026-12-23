@@ -153,7 +153,7 @@ jobs:
 
   commit-binaries:
     name: Commit RVF Node Binaries
-    runs-on: ubuntu-22.04
+    runs-on: [self-hosted, linux, x64]
     needs: build
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     permissions:

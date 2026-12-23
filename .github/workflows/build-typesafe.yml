@@ -188,7 +188,7 @@ jobs:
 
   publish:
     name: Publish Typesafe Packages
-    runs-on: ubuntu-22.04
+    runs-on: [self-hosted, linux, x64]
     needs: build
     # Deviation from router: manual dispatch + publish:true only. No tag trigger.
     if: github.event_name == 'workflow_dispatch' && inputs.publish == true

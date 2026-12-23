@@ -50,7 +50,7 @@ jobs:
   # ============================================================================
   lint:
     name: Lint & Format
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Checkout code
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -194,7 +194,7 @@ jobs:
   # ============================================================================
   test-all-features:
     name: Test All Features (PG17)
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     needs: lint
 
     steps:
@@ -246,7 +246,7 @@ jobs:
   # ============================================================================
   docker-integration:
     name: Docker Integration (PG${{ matrix.pg_version }})
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     needs: test
 
     strategy:
@@ -338,7 +338,7 @@ jobs:
   # ============================================================================
   benchmark:
     name: Performance Benchmarks
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     needs: test
     if: github.event_name == 'pull_request' || github.event.inputs.run_benchmarks == 'true'
 
@@ -394,7 +394,7 @@ jobs:
   # ============================================================================
   security:
     name: Security Audit
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     needs: lint
 
     steps:
@@ -415,7 +415,7 @@ jobs:
   # ============================================================================
   package:
     name: Package PG${{ matrix.pg_version }}
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     needs: [test, docker-integration]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
 
@@ -471,7 +471,7 @@ jobs:
   # ============================================================================
   summary:
     name: CI Summary
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     needs: [lint, test, test-all-features, docker-integration, security]
     if: always()
 

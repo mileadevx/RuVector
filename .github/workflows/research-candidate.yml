@@ -60,7 +60,7 @@ permissions:
 
 jobs:
   preflight:
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 10
     permissions:
       actions: read
@@ -187,7 +187,7 @@ jobs:
 
   candidate:
     needs: preflight
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 100
     permissions:
       contents: read
@@ -322,7 +322,7 @@ jobs:
 
   attest:
     needs: [preflight, candidate]
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 10
     permissions:
       contents: read

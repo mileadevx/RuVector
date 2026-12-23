@@ -123,7 +123,7 @@ jobs:
 
   publish:
     name: Publish npm packages
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     needs: build
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -209,7 +209,7 @@ jobs:
 
   publish-crates:
     name: Publish ruvllm to crates.io
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     needs: build
     if: startsWith(github.ref, 'refs/tags/ruvllm-v')
     steps:

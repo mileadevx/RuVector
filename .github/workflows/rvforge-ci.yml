@@ -139,7 +139,7 @@ jobs:
     # Ubuntu only: the check is about wire-format agreement between two
     # implementations, which is platform-independent — the per-OS matrices in
     # the `cli` and `core` jobs already cover platform behaviour.
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@v4
 

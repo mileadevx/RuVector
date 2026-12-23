@@ -176,7 +176,7 @@ jobs:
 
   commit-binaries:
     name: Commit Built Binaries
-    runs-on: ubuntu-22.04
+    runs-on: [self-hosted, linux, x64]
     needs: build
     if: |
       !inputs.skip_commit &&
