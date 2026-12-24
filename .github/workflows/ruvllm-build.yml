@@ -40,7 +40,7 @@ jobs:
             artifact: target/aarch64-apple-darwin/release/libruvllm.dylib
             artifact_name: ruvllm.darwin-arm64.node
 
-          - host: ubuntu-latest
+          - host: self-hosted
             target: x86_64-unknown-linux-gnu
             docker: ghcr.io/napi-rs/napi-rs/nodejs-rust:lts-debian
             build: |
@@ -50,7 +50,7 @@ jobs:
             artifact: libruvllm.so
             artifact_name: ruvllm.linux-x64-gnu.node
 
-          - host: ubuntu-latest
+          - host: self-hosted
             target: aarch64-unknown-linux-gnu
             docker: ghcr.io/napi-rs/napi-rs/nodejs-rust:lts-debian-aarch64
             build: |
@@ -230,7 +230,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        os: [self-hosted, macos-latest, windows-latest]
         node: [18, 20]
 
     steps:

@@ -33,19 +33,19 @@ jobs:
       fail-fast: false
       matrix:
         settings:
-          - host: ubuntu-22.04
+          - host: self-hosted
             target: x86_64-unknown-linux-gnu
             platform: linux-x64-gnu
             extraFlags: ""
-          - host: ubuntu-22.04
+          - host: self-hosted
             target: x86_64-unknown-linux-musl
             platform: linux-x64-musl
             extraFlags: "--zig"
-          - host: ubuntu-22.04
+          - host: self-hosted
             target: aarch64-unknown-linux-gnu
             platform: linux-arm64-gnu
             extraFlags: ""
-          - host: ubuntu-22.04
+          - host: self-hosted
             target: aarch64-unknown-linux-musl
             platform: linux-arm64-musl
             extraFlags: "--zig"
