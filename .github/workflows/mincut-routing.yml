@@ -15,7 +15,7 @@ permissions:
   contents: read
 jobs:
   roads:
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER && 'blacksmith-4vcpu-ubuntu-2204' || 'ubuntu-22.04' }}
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262

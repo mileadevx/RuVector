@@ -40,7 +40,7 @@ jobs:
             artifact: target/aarch64-apple-darwin/release/libruvllm.dylib
             artifact_name: ruvllm.darwin-arm64.node
 
-          - host: self-hosted
+          - host: ubuntu-latest
             target: x86_64-unknown-linux-gnu
             docker: ghcr.io/napi-rs/napi-rs/nodejs-rust:lts-debian
             build: |
@@ -50,7 +50,7 @@ jobs:
             artifact: libruvllm.so
             artifact_name: ruvllm.linux-x64-gnu.node
 
-          - host: self-hosted
+          - host: ubuntu-latest
             target: aarch64-unknown-linux-gnu
             docker: ghcr.io/napi-rs/napi-rs/nodejs-rust:lts-debian-aarch64
             build: |
@@ -69,7 +69,7 @@ jobs:
             artifact_name: ruvllm.win32-x64-msvc.node
 
     name: Build - ${{ matrix.settings.target }}
-    runs-on: ${{ matrix.settings.host }}
+    runs-on: ${{ matrix.settings.host == 'ubuntu-latest' && vars.CI_LINUX_RUNNER || matrix.settings.host }}
 
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -123,7 +123,7 @@ jobs:
 
   publish:
     name: Publish npm packages
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     needs: build
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -209,7 +209,7 @@ jobs:
 
   publish-crates:
     name: Publish ruvllm to crates.io
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     needs: build
     if: startsWith(github.ref, 'refs/tags/ruvllm-v')
     steps:
@@ -225,12 +225,12 @@ jobs:
 
   test:
     name: Test npm package
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ matrix.os == 'ubuntu-latest' && vars.CI_LINUX_RUNNER || matrix.os }}
     needs: publish
     strategy:
       fail-fast: false
       matrix:
-        os: [self-hosted, macos-latest, windows-latest]
+        os: [ubuntu-latest, macos-latest, windows-latest]
         node: [18, 20]
 
     steps:

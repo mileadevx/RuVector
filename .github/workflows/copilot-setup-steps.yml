@@ -5,7 +5,7 @@ on:
 
 jobs:
   copilot-setup:
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     environment: copilot
     steps:
       - name: Cleanup before git clone

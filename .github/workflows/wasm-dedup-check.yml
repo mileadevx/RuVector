@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 jobs:
   check-wasm-dedup:
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER && 'blacksmith-4vcpu-ubuntu-2204' || 'ubuntu-22.04' }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
