@@ -76,7 +76,7 @@ jobs:
             platform: win32-x64-msvc
 
     name: Build KGE ${{ matrix.settings.platform }}
-    runs-on: ${{ matrix.settings.host == 'ubuntu-22.04' && vars.CI_LINUX_RUNNER && 'blacksmith-4vcpu-ubuntu-2204' || matrix.settings.host }}
+    runs-on: ${{ matrix.settings.host == 'ubuntu-22.04' && vars.CI_LINUX_RUNNER_2204 || matrix.settings.host }}
 
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -172,7 +172,7 @@ jobs:
 
   publish:
     name: Publish KGE Packages
-    runs-on: ${{ vars.CI_LINUX_RUNNER && 'blacksmith-4vcpu-ubuntu-2204' || 'ubuntu-22.04' }}
+    runs-on: ${{ vars.CI_LINUX_RUNNER_2204 || 'ubuntu-22.04' }}
     needs: build
     if: github.event_name == 'workflow_dispatch' && inputs.publish == true
 

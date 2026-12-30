@@ -30,7 +30,7 @@ concurrency:
 jobs:
   wire-contract:
     name: Verify RVF v1 wire contract
-    runs-on: ${{ vars.CI_LINUX_RUNNER && 'blacksmith-4vcpu-ubuntu-2204' || 'ubuntu-22.04' }}
+    runs-on: ${{ vars.CI_LINUX_RUNNER_2204 || 'ubuntu-22.04' }}
     timeout-minutes: 20
     defaults:
       run:

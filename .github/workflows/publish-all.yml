@@ -36,7 +36,7 @@ jobs:
   # ============================================================================
   validate:
     name: Validate & Test
-    runs-on: ${{ vars.CI_LINUX_RUNNER && 'blacksmith-4vcpu-ubuntu-2204' || 'ubuntu-22.04' }}
+    runs-on: ${{ vars.CI_LINUX_RUNNER_2204 || 'ubuntu-22.04' }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
 
@@ -58,7 +58,7 @@ jobs:
   # ============================================================================
   build-native:
     name: Build ${{ matrix.settings.platform }}
-    runs-on: ${{ matrix.settings.host == 'ubuntu-22.04' && vars.CI_LINUX_RUNNER && 'blacksmith-4vcpu-ubuntu-2204' || matrix.settings.host }}
+    runs-on: ${{ matrix.settings.host == 'ubuntu-22.04' && vars.CI_LINUX_RUNNER_2204 || matrix.settings.host }}
     needs: validate
     strategy:
       fail-fast: false
@@ -141,7 +141,7 @@ jobs:
   # ============================================================================
   build-wasm:
     name: Build WASM
-    runs-on: ${{ vars.CI_LINUX_RUNNER && 'blacksmith-4vcpu-ubuntu-2204' || 'ubuntu-22.04' }}
+    runs-on: ${{ vars.CI_LINUX_RUNNER_2204 || 'ubuntu-22.04' }}
     needs: validate
     strategy:
       matrix:
@@ -183,7 +183,7 @@ jobs:
   # ============================================================================
   publish-crates:
     name: Publish to crates.io
-    runs-on: ${{ vars.CI_LINUX_RUNNER && 'blacksmith-4vcpu-ubuntu-2204' || 'ubuntu-22.04' }}
+    runs-on: ${{ vars.CI_LINUX_RUNNER_2204 || 'ubuntu-22.04' }}
     needs: [build-native, build-wasm]
     if: ${{ !inputs.dry_run && (inputs.publish_crates || github.event_name == 'push') }}
 
@@ -277,7 +277,7 @@ jobs:
   # ============================================================================
   publish-npm:
     name: Publish to npm
-    runs-on: ${{ vars.CI_LINUX_RUNNER && 'blacksmith-4vcpu-ubuntu-2204' || 'ubuntu-22.04' }}
+    runs-on: ${{ vars.CI_LINUX_RUNNER_2204 || 'ubuntu-22.04' }}
     needs: [build-native, build-wasm]
     if: ${{ !inputs.dry_run && (inputs.publish_npm || github.event_name == 'push') }}
 
@@ -523,7 +523,7 @@ jobs:
   # ============================================================================
   create-release:
     name: Create GitHub Release
-    runs-on: ${{ vars.CI_LINUX_RUNNER && 'blacksmith-4vcpu-ubuntu-2204' || 'ubuntu-22.04' }}
+    runs-on: ${{ vars.CI_LINUX_RUNNER_2204 || 'ubuntu-22.04' }}
     needs: [publish-crates, publish-npm]
     if: ${{ !inputs.dry_run && github.event_name == 'push' }}
     permissions:
